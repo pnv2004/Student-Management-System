@@ -1,139 +1,259 @@
 # Student Management System 📚
 
-Welcome to the Student Management System project! 🚀 This project empowers you to efficiently manage student information, handle course registrations, and oversee administrative tasks. Developed in Java and integrated with a MySQL database, it ensures seamless data storage and retrieval.
+A console-based Student Management System built with **Java**, **JDBC**, and **MySQL**. The project follows the **MVC architecture** and uses a **DAO layer** to separate application logic from database operations.
 
-## Table of Contents
+## 📌 Project Overview
 
-- [Getting Started](#getting-started-)
-  - [Prerequisites](#prerequisites-%EF%B8%8F)
-  - [Setup Process](#setup-process-%EF%B8%8F)
-- [Features](#features-)
-  - [Connection Pool](#connection-pool-)
-  - [ConfigLoader Utility](#configloader-utility-%EF%B8%8F)
-  - [DAO Layer](#dao-layer-%EF%B8%8F)
-  - [Query Constants](#query-constants-)
-  - [MVC Design Pattern](#mvc-design-pattern-%EF%B8%8F)
-  - [Testing with JUnit 5](#testing-with-junit-5-)
-- [Project Structure Highlights](#project-structure-highlights-)
-- [Acknowledgments](#acknowledgments-)
-- [Contact](#contact-)
+The application provides a menu-driven interface for managing student and academic information. It supports operations such as adding, updating, deleting, and retrieving student records, along with management modules for courses, departments, faculties, exams, grades, programs, classes, and authorities.
 
-## Getting Started 🏁
+The project demonstrates practical use of Java database connectivity, object-oriented design, MVC architecture, DAO pattern, prepared statements, configuration management, connection pooling, and JUnit 5 testing.
 
-Embark on your journey with the Student Management System by following these steps:
+## 🛠️ Technologies Used
 
-### Prerequisites 🛠️
+- **Java**
+- **JDBC (Java Database Connectivity)**
+- **MySQL**
+- **JUnit 5**
+- **MVC (Model-View-Controller)**
+- **DAO (Data Access Object)**
+- **PreparedStatement**
 
-Before diving in, ensure you have the following:
+## ✨ Features
 
-- **Java Development Kit (JDK):** Download the latest version from the [official Oracle website](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html).
+### Student Management
 
-- **MySQL Database:** Set up a MySQL database using the [MySQL Community Server](https://dev.mysql.com/downloads/installer/).
+- Add a student
+- Update student information
+- Delete a student
+- Retrieve a student by ID
+- Retrieve all students
 
-### Setup Process ⚙️
+### Other Management Modules
 
-1. **Clone the Repository:** Obtain your own copy of the project:
+The application also contains controllers, views, models, and DAO implementations for:
 
-   ```sh
-   git clone https://github.com/EhsanulHaqueSiam/StudentManagementSystem.git
-   ```
+- Authorities
+- Classes
+- Courses
+- Departments
+- Exams
+- Faculties
+- Grades
+- Programs
+- Students
 
-2. **Database Configuration:** Configure the database connection:
+## 🏗️ Architecture
 
-   - Open `src/main/resources/config.properties`.
-   - Update `db.url`, `db.username`, and `db.password` to match your MySQL setup.
+The project follows an MVC-based structure with a DAO layer for database access.
 
-3. **Library Dependencies:** Add the MySQL JDBC driver to the classpath:
+```text
+User
+  ↓
+View
+  ↓
+Controller
+  ↓
+DAO / DAO Implementation
+  ↓
+JDBC
+  ↓
+MySQL Database
+```
 
-   - Get the [MySQL JDBC driver](https://dev.mysql.com/downloads/connector/j/).
+### Model
 
-4. **Compile and Run:** Compile and launch the project:
+The `model` package contains Java classes representing application entities such as `Student`, `Course`, `Faculty`, `Department`, `Exam`, `Grade`, and `Program`.
 
-   ```sh
-   # Navigate to the project directory
-   cd StudentManagementSystem
+### View
 
-   # Compile the code
-   javac -cp .:lib/* -d bin src/main/java/com/StudentManagementSystem/Main.java
+The `view` package handles command-line interaction with the user and displays menus and results.
 
-   # Run the project
-   java -cp .:lib/*:bin com.StudentManagementSystem.Main
-   ```
+### Controller
 
-## Features ✨
+The `controller` package manages application flow and connects user actions from the View with the appropriate DAO operations.
 
-Discover the enhanced features of the Student Management System:
+### DAO
 
-### Connection Pool 🌐
+The `data` package contains DAO interfaces and implementations. These classes handle database operations using JDBC.
 
-Effortlessly manage database connections using the `DatabaseManager` class. In complex applications, establishing a new connection to a database can be resource-intensive and slow. The Connection Pool mechanism in the Student Management System addresses this challenge by maintaining a reusable set of connections. This minimizes the overhead of creating and destroying connections for each interaction.
+### Query Constants
 
-By utilizing the Singleton pattern, the `DatabaseManager` ensures that a single instance of the connection pool is maintained throughout the application's lifecycle. Whenever the application needs to interact with the database, it can borrow an available connection from the pool, perform the necessary operations, and then return the connection to the pool for future use.
+SQL statements are maintained in dedicated classes under `data/query`, keeping database queries organized and separate from the DAO implementation logic.
 
-This intelligent management of connections not only enhances the performance of the application but also ensures efficient utilization of system resources. The Connection Pool allows the Student Management System to handle multiple user requests simultaneously while maintaining optimal database interactions.
+## 🗄️ Database & JDBC
 
-With the Connection Pool in place, you can focus on seamlessly retrieving and storing data without worrying about the complexities of managing individual database connections.
+The project uses **MySQL** for persistent data storage and **JDBC** for communication between Java and the database.
 
-### ConfigLoader Utility ⚙️
+Database operations use `PreparedStatement` to pass values to SQL queries in a structured and safer way.
 
-Simplify configuration management with the `ConfigLoader` class. Fetch properties from files with ease, thanks to its Singleton pattern implementation. Experience enhanced code readability and intuitive methods for accessing configuration properties.
+The `DatabaseManager` class manages database connections through a reusable connection pool. The connection pool is initialized with a maximum size of 10 connections, and connections can be obtained and returned for reuse.
 
-### DAO Layer 🏛️
+## ⚙️ Configuration
 
-Embrace a clear separation of concerns with the robust DAO (Data Access Object) layer. This essential component includes DAO interfaces and implementations, offering a structured approach to database interactions. Each entity, like `Authorities`, `Classes`, `Course`, boasts a dedicated DAO interface (e.g., `AuthoritiesDAO`, `ClassesDAO`) and corresponding implementation (e.g., `AuthoritiesDAOImpl`, `ClassesDAOImpl`).
+Database settings are loaded from:
 
-### Query Constants 📜
+```text
+src/main/resources/config.properties
+```
 
-Maintain structured database queries using dedicated query constants. DAO classes such as `AuthoritiesQueryConstants`, `ClassesQueryConstants` encapsulate well-named SQL query constants. This enhances code clarity and minimizes the risk of SQL injection vulnerabilities.
+Configure the following properties for your local MySQL installation:
 
-### MVC Design Pattern 🏛️
+```properties
+db.url=your_database_url
+db.username=your_username
+db.password=your_password
+```
 
-Experience the elegance of the MVC (Model-View-Controller) design pattern. Models include `Authorities`, `Classes`, `Course`, Views comprise `AuthoritiesView`, `ClassesView`, `CourseView`, and Controllers expertly manage interactions between Models and Views.
+Do not commit real database credentials to a public repository.
 
-### Testing with JUnit 5 🧪
+The `ConfigLoader` utility loads these properties and follows the Singleton pattern so that one configuration loader instance is reused by the application.
 
-Ensure reliability with comprehensive JUnit 5 test cases. Validate controller behaviors with test classes like `AdminControllerTest`, `StudentControllerTest`. Verify utility functionalities using `ConfigLoaderTest` and `DatabaseManagerTest`.
+## 🧪 Testing
 
-## Project Structure Highlights 🌟
+The project includes **JUnit 5** tests for model classes and utility classes such as:
 
-Explore the organized project structure:
+- `StudentTest`
+- `CourseTest`
+- `FacultyTest`
+- `DepartmentTest`
+- `ConfigLoaderTest`
+- `DatabaseManagerTest`
 
-- **Separate Test Resources:** The `test` directory holds essential resources like `expectedOutput.txt`, `testConfig.properties`, and `testData.json` for effective testing.
+Test resources are available under:
 
-- **Library Dependencies:** The `lib` directory contains critical library JAR files, including `junit-platform-console-standalone-1.10.0.jar`, `ojdbc11.jar`, and `mysql-connector-j-8.1.0.jar`.
+```text
+src/test/resources/
+```
 
-- **VSCode Settings:** Inside the `.vscode` directory, discover tailored configuration files like `launch.json` and `settings.json` designed for seamless integration with Visual Studio Code.
+## 📁 Project Structure
 
-- **Clear Hierarchy:** Navigate the `src` directory, which boasts distinct subdirectories for various project aspects, such as:
+```text
+StudentManagementSystem-main/
+├── lib/
+│   ├── junit-platform-console-standalone-1.10.0.jar
+│   ├── mysql-connector-j-8.1.0.jar
+│   └── ojdbc11.jar
+│
+├── src/
+│   ├── main/
+│   │   ├── java/com/studentmanagementsystem/
+│   │   │   ├── Main.java
+│   │   │   ├── controller/
+│   │   │   ├── data/
+│   │   │   │   └── query/
+│   │   │   ├── model/
+│   │   │   ├── util/
+│   │   │   └── view/
+│   │   └── resources/
+│   │       ├── config.properties
+│   │       └── images/
+│   │
+│   └── test/
+│       ├── java/
+│       └── resources/
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
 
-  - **Main:** Home to the primary application code, including the pivotal entry point `Main.java`.
-  - **Controller:** Manage user interface interactions and data orchestration, e.g., `AuthoritiesController`, `ClassesController`.
-  - **Data:** Houses Data Access Object (DAO) classes, each comprising an interface and implementation, e.g., `AuthoritiesDAO`, `AuthoritiesDAOImpl`.
-  - **Model:** Defines critical entities such as `Authorities`, `Classes`, `Course`.
-  - **Util:** Hosts utility classes like `ConfigLoader`, `DatabaseManager`.
-  - **View:** Provides intuitive user interfaces including `AuthoritiesView`, `ClassesView`.
-  - **Resources:** Safeguard configuration files like `config.properties`, as well as assets like images stored within the `images` subdirectory.
-  - **Test:** Dedicated to JUnit 5 test classes, fortifying the system's robustness and correctness.
+## 🚀 Getting Started
 
-- **Well-Documented Code:** Delve into the well-commented and documented Java source files, offering insights into functionality, usage, and design considerations. This comprehensive documentation eases comprehension, maintenance, and extension of the system.
-  
-- **Multi-Threading with Main Thread:** The application leverages multi-threading in the main thread to enhance user experience and database interaction. While the user interacts with the command line interface, the main thread concurrently establishes and maintains a database connection in the background. This design ensures that the user doesn't experience delays caused by database connections, leading to a seamless and responsive user experience.
+### Prerequisites
 
-- **Graceful Shutdown with Shutdown Hook:** To ensure proper closing of the database connection when the program ends, a shutdown hook is registered. The shutdown hook, implemented as a separate thread, closes the database connection gracefully, preventing any resource leaks or data corruption.
+Make sure you have:
 
-## Acknowledgments 🙏
+- Java JDK installed
+- MySQL Server installed and running
+- Git installed
 
-We extend our sincere gratitude to our esteemed faculty:
+### 1. Clone the Repository
 
-🎓 **MD SAJID BIN-FAISAL**<br>
-🎓 **Database Faculty, AIUB**
+```bash
+git clone https://github.com/pnv2004/Student-Management-System.git
+cd Student-Management-System
+```
 
-Your invaluable guidance has played a pivotal role in shaping this project, fostering a deep understanding of database management and software development principles.
+### 2. Configure MySQL
 
-## Contact 📬
+Create/configure the required MySQL database and update:
 
-For inquiries, suggestions, or feedback, please don't hesitate to reach out to us:
+```text
+src/main/resources/config.properties
+```
 
-📧 [ehsanul.siamdev@gmail.com](mailto:ehsanul.siamdev@gmail.com)
+with your database URL, username, and password.
 
-Embark on this coding journey with confidence and wield your newfound skills to manage students with finesse! 🧙‍♂️✨
+### 3. Make Sure the JDBC Driver Is Available
+
+The project includes the MySQL JDBC driver in the `lib` directory:
+
+```text
+lib/mysql-connector-j-8.1.0.jar
+```
+
+### 4. Compile and Run
+
+The source files use the `main.java.com.studentmanagementsystem` package structure, so compile from the project root with the appropriate classpath. On Windows, for example:
+
+```cmd
+javac -cp "lib/*" -d bin src/main/java/com/studentmanagementsystem/*.java src/main/java/com/studentmanagementsystem/controller/*.java src/main/java/com/studentmanagementsystem/data/*.java src/main/java/com/studentmanagementsystem/data/query/*.java src/main/java/com/studentmanagementsystem/model/*.java src/main/java/com/studentmanagementsystem/util/*.java src/main/java/com/studentmanagementsystem/view/*.java
+```
+
+Then run:
+
+```cmd
+java -cp "lib/*;bin" main.java.com.studentmanagementsystem.Main
+```
+
+> **Note:** The exact database schema and credentials depend on your local MySQL setup.
+
+## 🔄 Application Flow
+
+A typical student operation follows this flow:
+
+```text
+User
+ ↓
+StudentView
+ ↓
+StudentController
+ ↓
+StudentDAO
+ ↓
+StudentDAOImpl
+ ↓
+DatabaseManager
+ ↓
+JDBC / PreparedStatement
+ ↓
+MySQL
+```
+
+For example, when adding a student, the View collects the student's details, the Controller passes the data to the DAO, and the DAO performs the database operation through JDBC.
+
+## 👨‍💻 My Contribution
+
+My main contribution to this project was working on the **CRUD operations for student data using JDBC and MySQL**.
+
+I worked with:
+
+- Creating student records
+- Reading student records
+- Updating student information
+- Deleting student records
+- Connecting Java application code with the MySQL database using JDBC
+- Writing and working with SQL queries through the DAO layer
+
+## 🔮 Future Improvements
+
+Possible improvements include:
+
+- Adding a graphical or web-based user interface
+- Adding stronger input validation and user-friendly error messages
+- Adding authentication and role-based access control
+- Adding more automated integration tests for database operations
+
+## 📄 License
+
+This project is available under the license included in the repository.
